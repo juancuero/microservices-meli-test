@@ -1,0 +1,45 @@
+server:
+    port: 8080
+    servlet:
+        context-path: /api
+
+spring:
+    application:
+        name: products-ms
+    datasource:
+        url: jdbc:postgresql://${DATABASE_HOST:localhost}:${DATABASE_PORT:5432}/${POSTGRES_DB:meli_products_db}
+        username: ${POSTGRES_USER:postgres}
+        password: ${POSTGRES_PASSWORD:juancuero}
+        driver-class-name: org.postgresql.Driver
+    jpa:
+        generate-ddl: true
+        show-sql: false
+        properties:
+            hibernate:
+                format_sql: true
+                jdbc:
+                    time_zone: America/Bogota
+        hibernate:
+            ddl-auto: update
+        database-platform: org.hibernate.dialect.PostgreSQLDialect
+    jackson:
+        property-naming-strategy: SNAKE_CASE
+    kafka:
+        bootstrap-servers: ${KAFKA_BROKER_URL:localhost:9092}
+        consumer:
+            group-id: "products-ms-consumer"
+
+feign:
+    client:
+        config:
+            default:
+                connectTimeout: 3000
+                readTimeout: 3000
+
+ms:
+    product-attributes:
+        name: "ms-product-attributes"
+        url: localhost:8082/api
+    product-ratings:
+        name: "ms-product-ratings"
+        url: http://localhost:8083/api
