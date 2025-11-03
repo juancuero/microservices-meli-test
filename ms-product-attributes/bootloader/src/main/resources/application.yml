@@ -1,0 +1,27 @@
+server:
+  port: 8082
+  servlet:
+    context-path: /api
+
+spring:
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+    serialization:
+      write-dates-as-timestamps: false
+
+  data:
+    mongodb:
+      uuid-representation: standard
+      host: ${MONGO_HOST:localhost}
+      port: ${MONGO_PORT:27017}
+      username: ${MONGO_USERNAME:admin}
+      password: ${MONGO_PASSWORD:admin123}
+      authentication-database: ${MONGO_AUTH_DB:admin}
+      database: ${MONGO_DB:product-attributes-db}
+  kafka:
+    bootstrap-servers: "${GLOBAL_KAFKA_HOST_PLAIN:localhost:9092}"
+    consumer:
+      group-id: "product-attributes-group"
+    topic-validations:
+      consumer: "true"
+      producer: "true"
